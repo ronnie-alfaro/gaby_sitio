@@ -1,0 +1,38 @@
+---
+import { navItems, site } from "@utils/site";
+
+const current = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-50 border-b border-black/5 bg-white/85 backdrop-blur-xl">
+  <nav class="container-premium flex min-h-20 items-center justify-between gap-6">
+    <a href="/" class="flex items-center gap-3" aria-label="Ir al inicio">
+      <span class="grid size-11 place-items-center rounded-full bg-primary/20 text-lg font-bold text-secondary">GJ</span>
+      <span class="leading-tight">
+        <span class="block font-display text-xl font-bold text-ink">{site.professionalName}</span>
+        <span class="block text-xs font-semibold uppercase tracking-[0.16em] text-secondary/80">{site.title}</span>
+      </span>
+    </a>
+    <div class="hidden items-center gap-5 lg:flex">
+      {
+        navItems.map((item) => (
+          <a
+            href={item.href}
+            class:list={[
+              "text-sm font-semibold transition hover:text-secondary",
+              current === item.href ? "text-secondary" : "text-ink/68",
+            ]}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </div>
+    <a
+      href="/contact"
+      class="hidden rounded-full bg-secondary px-5 py-3 text-sm font-bold text-white shadow-lift transition hover:-translate-y-0.5 md:inline-flex"
+    >
+      Agendar
+    </a>
+  </nav>
+</header>

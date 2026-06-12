@@ -1,0 +1,32 @@
+---
+import SectionHeading from "@components/SectionHeading.astro";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+import { readingTime } from "@utils/site";
+
+const posts = (await getCollection("blog")).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const categories = ["Emotional Abuse", "Relationships", "Anxiety", "Addiction", "Personal Growth"];
+const postPath = (id: string) => id.replace(/\.mdx?$/, "");
+---
+
+<BaseLayout title="Blog de psicologia" description="Articulos sobre abuso emocional, relaciones, ansiedad, adicciones y crecimiento personal.">
+  <section class="section-pad">
+    <div class="container-premium">
+      <SectionHeading eyebrow="Blog" title="Lecturas para recuperar claridad" description="Psicoeducacion cercana para entender patrones, bajar culpa y tomar decisiones mas libres." />
+      <div class="mt-8 flex flex-wrap gap-3">{categories.map((category) => <span class="rounded-full bg-primary/15 px-4 py-2 text-sm font-bold text-secondary">{category}</span>)}</div>
+      <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {posts.map((post) => (
+          <article class="rounded-soft border border-secondary/10 bg-white p-6 shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-lift">
+            <p class="text-xs font-bold uppercase tracking-[0.12em] text-secondary">{post.data.category}</p>
+            <h2 class="mt-4 font-display text-3xl font-bold leading-tight text-ink"><a href={`/blog/${postPath(post.id)}`}>{post.data.title}</a></h2>
+            <p class="mt-4 leading-7 text-ink/68">{post.data.description}</p>
+            <div class="mt-6 flex items-center justify-between text-sm font-semibold text-ink/55">
+              <span>{readingTime(post.body)} min lectura</span>
+              <a class="text-secondary" href={`/blog/${postPath(post.id)}`}>Leer</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

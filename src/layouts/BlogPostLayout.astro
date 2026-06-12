@@ -1,0 +1,24 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { readingTime } from "@utils/site";
+
+const { frontmatter } = Astro.props;
+const minutes = readingTime(Astro.props.rawContent ?? "");
+---
+
+<BaseLayout title={frontmatter.title} description={frontmatter.description} type="article">
+  <article class="section-pad">
+    <div class="container-premium max-w-3xl">
+      <a href="/blog" class="text-sm font-bold text-secondary">Blog</a>
+      <h1 class="mt-5 font-display text-5xl font-bold leading-tight text-ink md:text-6xl">{frontmatter.title}</h1>
+      <div class="mt-5 flex flex-wrap gap-3 text-sm text-ink/60">
+        <span>{frontmatter.category}</span>
+        <span>•</span>
+        <span>{minutes} min lectura</span>
+      </div>
+      <div class="prose-premium mt-10">
+        <slot />
+      </div>
+    </div>
+  </article>
+</BaseLayout>
