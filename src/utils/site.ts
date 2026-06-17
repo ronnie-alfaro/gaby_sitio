@@ -1,14 +1,14 @@
 export const site = {
   name: "Gabriela Jimenez Psicologia",
   professionalName: "Gabriela Jimenez",
-  title: "Psicologa",
+  title: "Psicóloga",
   url: "https://gabrielajimenezpsicologia.com",
   description:
     "Terapia para mujeres que quieren recuperar libertad emocional despues de abuso emocional, manipulacion, relaciones toxicas y codependencia.",
-  phone: "+502 0000 0000",
-  whatsapp: "https://wa.me/50200000000",
-  instagram: "https://www.instagram.com/",
-  address: "Ciudad de Guatemala, Guatemala",
+  phone: "+506 8871 9995",
+  whatsapp: "https://wa.me/50688719995",
+  instagram: "https://www.instagram.com/psicologa_gaby_jimenez/",
+  address: "San Jose, Costa Rica",
 };
 
 type NavLink = {
@@ -23,16 +23,19 @@ type NavGroup = {
 
 export const navItems: Array<NavLink | NavGroup> = [
   { href: "/", label: "Inicio" },
-  { href: "/about", label: "Sobre Gabriela" },
-  { href: "/services", label: "Servicios" },
+  { href: "/gaby", label: "Sobre Gaby" },
+  {
+    label: "Servicios",
+    children: [
+      { href: "/emotional-abuse", label: "Abuso emocional" },
+      { href: "/codependencia", label: "Dependencia emocional" },
+      { href: "/adiccion", label: "Adicciones" },
+    ],
+  },
   {
     label: "Cuestionarios",
     children: [{ href: "/cuestionarios/abuso-emocional", label: "Abuso emocional" }],
   },
-  { href: "/emotional-abuse", label: "Abuso emocional" },
-  { href: "/codependency", label: "Dependencia emocional" },
-  { href: "/addiction", label: "Adicciones" },
-  { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contacto" },
 ];
 
