@@ -11,10 +11,24 @@ export const site = {
   address: "Ciudad de Guatemala, Guatemala",
 };
 
-export const navItems = [
+type NavLink = {
+  href: string;
+  label: string;
+};
+
+type NavGroup = {
+  label: string;
+  children: NavLink[];
+};
+
+export const navItems: Array<NavLink | NavGroup> = [
   { href: "/", label: "Inicio" },
   { href: "/about", label: "Sobre Gabriela" },
   { href: "/services", label: "Servicios" },
+  {
+    label: "Cuestionarios",
+    children: [{ href: "/cuestionarios/abuso-emocional", label: "Abuso emocional" }],
+  },
   { href: "/emotional-abuse", label: "Abuso emocional" },
   { href: "/codependency", label: "Dependencia emocional" },
   { href: "/addiction", label: "Adicciones" },

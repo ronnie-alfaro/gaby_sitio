@@ -1,5 +1,7 @@
 ---
 import { navItems, site } from "@utils/site";
+
+const footerNavItems = navItems.flatMap((item) => ("children" in item ? item.children : [item])).slice(0, 6);
 ---
 
 <footer class="border-t border-black/5 bg-white">
@@ -13,7 +15,7 @@ import { navItems, site } from "@utils/site";
     <div>
       <p class="text-sm font-bold text-secondary">Explorar</p>
       <div class="mt-4 grid gap-2">
-        {navItems.slice(0, 6).map((item) => <a class="text-sm text-ink/68 hover:text-secondary" href={item.href}>{item.label}</a>)}
+        {footerNavItems.map((item) => <a class="text-sm text-ink/68 hover:text-secondary" href={item.href}>{item.label}</a>)}
       </div>
     </div>
     <div>
