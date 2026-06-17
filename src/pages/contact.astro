@@ -1,5 +1,4 @@
 ---
-import Button from "@components/Button.astro";
 import PageHero from "@components/PageHero.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import { site } from "@utils/site";
@@ -19,16 +18,23 @@ import { site } from "@utils/site";
         </div>
       </form>
       <aside class="grid gap-5">
-        <div class="rounded-soft bg-secondary p-7 text-white shadow-lift">
-          <h2 class="font-display text-3xl font-bold">Datos de consulta</h2>
-          <p class="mt-4 text-white/78">Sesiones online y presenciales en Ciudad de Guatemala.</p>
-          <div class="mt-6 flex flex-wrap gap-3"><Button href={site.whatsapp} variant="secondary" class="bg-white">WhatsApp</Button><Button href={site.instagram} variant="secondary" class="bg-white">Instagram</Button></div>
-        </div>
         <div class="rounded-soft bg-soft p-7 shadow-soft">
           <h2 class="font-display text-3xl font-bold text-ink">Horario</h2>
           <p class="mt-4 leading-7 text-ink/68">Lunes a viernes, 9:00 a 18:00. Sabados con cita previa.</p>
         </div>
-        <div class="grid min-h-56 place-items-center rounded-soft border border-dashed border-secondary/30 bg-primary/10 p-7 text-center font-bold text-secondary">Map placeholder</div>
+        <div class="overflow-hidden rounded-soft bg-soft shadow-soft">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3929.814668830493!2d-84.06381999858034!3d9.949372792676236!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8fa0e487d3651e0d%3A0x33f940211943f356!2sClinica%20Santa%20Ana!5e0!3m2!1sen!2scr!4v1781667937561!5m2!1sen!2scr"
+            width="600"
+            height="450"
+            style="border:0;"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Ubicación de Clínica Santa Ana"
+            class="min-h-80 w-full"
+          ></iframe>
+        </div>
       </aside>
     </div>
   </section>
