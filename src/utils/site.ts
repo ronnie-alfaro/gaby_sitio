@@ -23,7 +23,6 @@ type NavGroup = {
 
 export const navItems: Array<NavLink | NavGroup> = [
   { href: "/", label: "Inicio" },
-  { href: "/gaby", label: "Sobre Gaby" },
   {
     label: "Servicios",
     children: [
@@ -36,6 +35,7 @@ export const navItems: Array<NavLink | NavGroup> = [
     label: "Cuestionarios",
     children: [{ href: "/cuestionarios/abuso-emocional", label: "Abuso emocional" }],
   },
+  { href: "/gaby", label: "Sobre Gaby" },
   { href: "/contact", label: "Contacto" },
 ];
 
