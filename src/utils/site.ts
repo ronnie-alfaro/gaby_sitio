@@ -33,7 +33,11 @@ export const navItems: Array<NavLink | NavGroup> = [
   },
   {
     label: "Cuestionarios",
-    children: [{ href: "/cuestionarios/abuso-emocional", label: "Abuso emocional" }],
+    children: [
+      { href: "/cuestionarios/abuso-emocional", label: "Abuso emocional" },
+      { href: "/cuestionarios/claridad_emocional", label: "Claridad Emocional" },
+      { href: "/cuestionarios/codependencia", label: "Codependencia" },
+    ],
   },
   { href: "/gaby", label: "Sobre Gaby" },
   { href: "/contact", label: "Contacto" },
